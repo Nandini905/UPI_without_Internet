@@ -203,7 +203,7 @@ But RSA can only encrypt small data (~245 bytes for a 2048-bit key), and our pay
 
 **Why GCM specifically?** It's authenticated encryption. If an intermediate flips one bit anywhere in the ciphertext, decryption throws an exception — the GCM tag won't verify. The server cannot be tricked into processing tampered data.
 
-This is the same scheme TLS uses. See `HybridCryptoService.java`.
+This is a hybrid encryption pattern; it is not the TLS protocol. See `HybridCryptoService.java`.
 
 ### Problem 2: The duplicate-storm
 
@@ -303,7 +303,7 @@ src/test/java/com/demo/upimesh/
 | POST | `/api/mesh/gossip` | Run one round of gossip across the mesh |
 | POST | `/api/mesh/flush` | Bridges with internet upload to backend (parallel) |
 | POST | `/api/mesh/reset` | Clear mesh + idempotency cache |
-| POST | `/api/bridge/ingest` | **The production endpoint.** Real bridges POST here |
+| POST | `/api/bridge/ingest` | Demo ingestion endpoint for simulated bridges |
 | GET | `/h2-console` | Browse the in-memory database |
 
 H2 console login: JDBC URL `jdbc:h2:mem:upimesh`, username `sa`, no password.
@@ -338,6 +338,10 @@ Response:
 
 ## Tests
 
+[![Technical evidence CI](https://github.com/Nandini905/UPI_without_Internet/actions/workflows/technical-evidence.yml/badge.svg?branch=technical-evidence)](https://github.com/Nandini905/UPI_without_Internet/actions/workflows/technical-evidence.yml)
+
+CI runs `mvn clean verify` on Java 17 and publishes Maven Surefire test reports. These tests cover a single-process simulated ledger, not real UPI or distributed exactly-once settlement.
+
 Run all tests:
 ```
 mvnw.cmd test
@@ -369,7 +373,7 @@ This is a teaching demo. To make it production-grade you'd swap these things:
 | No rate limiting | Per-bridge-node rate limit, per-sender velocity check |
 | Logs to console | Structured logs to a SIEM, alerts on `INVALID` spikes |
 
-The cryptography and idempotency code is essentially production-shaped. The infrastructure around it is what changes.
+This is a demonstration, not a production payment security design. Public-key encryption does not authenticate the sender: anyone with the public key can construct a fresh encrypted instruction. Ciphertext-hash deduplication only detects identical ciphertext, not independently encrypted copies of the same logical payment. Production would require authenticated payment authorization, durable transaction identifiers, atomic ledger-level idempotency and recovery after failures.
 
 ---
 
@@ -403,5 +407,3 @@ For a college / portfolio project: name the concept honestly as **"mesh-routed d
 ## License
 
 Demo code, no license. Use it however you want for learning.
-#   U P I _ w i t h o u t _ I n t e r n e t  
- 
