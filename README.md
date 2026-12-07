@@ -347,6 +347,17 @@ Run all tests:
 mvnw.cmd test
 ```
 
+### Verified CI results (2026-12-07)
+
+| Metric | Result |
+|---|---:|
+| Tests passed | 3/3 |
+| Failures / errors / skipped | 0 / 0 / 0 |
+| Test class execution time | 4.326 s |
+| Total Maven build time | 19.996 s |
+
+[Successful CI run and Surefire reports](https://github.com/Nandini905/UPI_without_Internet/actions/runs/47763905330). The concurrent test verifies one settlement and two duplicate rejections for three deliveries of the same ciphertext, with exactly one INR 100 debit and credit in the simulated ledger. These are functional test results, not transaction throughput measurements.
+
 The three included tests:
 
 - **`encryptDecryptRoundTrip`** — sanity-check that hybrid encryption is symmetric.
